@@ -1,8 +1,8 @@
 class Brewnotifier < Formula
   desc "Menu bar app that tracks outdated Homebrew packages"
   homepage "https://volaka.github.io/macos-homebrew-plugin/"
-  url "https://github.com/volaka/macos-homebrew-plugin/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "f6aa50df48f6ce906d5c7bb22ca416f047b8fe706a8e53a721538be503cfdc27"
+  url "https://github.com/volaka/macos-homebrew-plugin/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "db85de51baee88dbd184a05d894b0958a3c40984d9ab4e659b28b828c86a8d1d"
   license "Apache-2.0"
   head "https://github.com/volaka/macos-homebrew-plugin.git", branch: "main"
 
@@ -10,11 +10,7 @@ class Brewnotifier < Formula
   depends_on macos: :ventura
 
   def install
-    system "swift", "build", "--disable-sandbox", "-c", "release"
-    contents = prefix/"BrewNotifier.app/Contents"
-    (contents/"MacOS").install ".build/release/BrewNotifier"
-    contents.install "Sources/BrewNotifier/Info.plist"
-    system "codesign", "--force", "--deep", "--sign", "-", prefix/"BrewNotifier.app"
+    system "scripts/build-app.sh", prefix/"BrewNotifier.app"
   end
 
   service do
@@ -25,6 +21,8 @@ class Brewnotifier < Formula
   end
 
   test do
-    assert_path_exists prefix/"BrewNotifier.app/Contents/MacOS/BrewNotifier"
+    app = prefix/"BrewNotifier.app"
+    assert_path_exists app/"Contents/Resources/AppIcon.icns"
+    assert_match "BrewNotifier #{version}", shell_output("#{app}/Contents/MacOS/BrewNotifier --version")
   end
 end
