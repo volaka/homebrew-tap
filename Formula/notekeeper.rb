@@ -1,8 +1,8 @@
 class Notekeeper < Formula
   desc "Desktop markdown note-taking app that keeps notes as plain files"
   homepage "https://volaka.github.io/notekeeper/"
-  url "https://github.com/volaka/notekeeper/releases/download/v0.1.0/Notekeeper-0.1.0-macos-universal.zip"
-  sha256 "48a94ce8b8fb0639e811a086307d7bf9e2cc01519905e3ff033e85d032c960b3"
+  url "https://github.com/volaka/notekeeper/releases/download/v0.2.0/Notekeeper-0.2.0-macos-universal.zip"
+  sha256 "ee7bd241333a2afc7e4223c0b8f8badbc7f23b2c2bad4ede84155cbaf1ffc641"
   license "MIT"
 
   depends_on :macos
