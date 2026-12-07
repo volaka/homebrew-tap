@@ -1,8 +1,8 @@
 class Menustats < Formula
   desc "Menu bar app with live CPU, GPU, memory, disk and network graphs"
   homepage "https://volaka.github.io/macos-stats-utility/"
-  url "https://github.com/volaka/macos-stats-utility/releases/download/v1.0.0/MenuStats-1.0.0-macos-universal.zip"
-  sha256 "c9e6b3ba96ea5a800fd0f816cdd6c635c814e1fb34c4ef17df72fff0fd129fbe"
+  url "https://github.com/volaka/macos-stats-utility/releases/download/v1.0.1/MenuStats-1.0.1-macos-universal.zip"
+  sha256 "57ef3fdf038f1998c03049be18a2048e5b9f323f634199b29633145c7ff6358a"
   license "MIT"
 
   depends_on macos: :tahoe
